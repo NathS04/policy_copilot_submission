@@ -1,6 +1,11 @@
 # Policy Copilot
 
-> **Reliable RAG under measurable constraints.** I built an evidence-grounded policy QA system around retrieval, reranking, abstention, claim-level citation verification, contradiction surfacing and audit export. On a 63-query synthetic evaluation set, the strict configuration reduced **response-level ungrounded output to 0%** and achieved **94.1% abstention accuracy**, but answer coverage fell to **25%**. The key result was therefore a measurable **reliability vs usefulness trade-off**, not simply a safety metric.
+> University of Leeds dissertation project: policy-document question answering with retrieval, evidence checks, abstention, evaluation and an audit workbench. It explores how stricter grounding affects useful answer coverage. This is a research prototype, not a production compliance service.
+
+The archived strict generative run reports 0% response-level ungrounded output, 94.1% abstention accuracy and 25% answer coverage on the project's small synthetic benchmark. These are scoped experimental results, not a guarantee of factual accuracy or real-world performance. See the results and limitations below.
+
+[Portfolio — Future](https://nathaniel-sebastian-portfolio.nathannn-s04.chatgpt.site/) · [About Nathaniel Sebastian](https://github.com/NathS04)
+
 
 `Python` · `RAG` · `BM25` · `Hybrid Retrieval` · `Reranking` · `Evaluation` · `Citation Verification` · `Streamlit` · `Reliability Engineering`
 
@@ -17,7 +22,7 @@
 | :--- | :--- |
 | **Problem** | Closed-corpus policy QA where unsupported answers are more costly than abstaining. |
 | **System** | Retrieval + reranking + confidence gating + per-claim verification + contradiction detection + audit exports + Streamlit workbench. |
-| **Evaluation** | 63-query golden set + 292-test core reliability suite (343 tests passing across expanded 346-test collection) + peer review + public-guidance transfer testing + adversarial probes. |
+| **Evaluation** | 63-query synthetic golden set, automated offline tests, small peer-review and public-guidance transfer studies. See the CI badge for current automated validation; the generative adversarial arm remains incomplete. |
 | **Headline result** | **0.0%** response-level ungrounded rate under the strict configuration. |
 | **Trade-off** | Safety improved while answer coverage fell to **25%**. |
 | **Reproducibility** | Offline reproduction available without an LLM API key. |
@@ -103,8 +108,8 @@ Standard RAG retrieves context and asks a language model to answer; it provides 
 
 | Path | Purpose |
 | :--- | :--- |
-| `src/policy_copilot/` | Production source: ingest, index, retrieve, rerank, generate, verify, critic, service, ui |
-| `tests/` | Test suite (292-test core reliability suite documented in dissertation; 343 passing across expanded 346-test project collection) |
+| `src/policy_copilot/` | Application source: ingest, index, retrieve, rerank, generate, verify, critic, service, ui |
+| `tests/` | Offline reliability and regression tests. The recorded 7 September 2026 test job passed 343 tests with 3 skipped; older dissertation verification covers a smaller suite. |
 | `scripts/` | CLI entry points (eval runner, reproducibility, figure / report generation) |
 | `data/corpus/` | Synthetic policy PDFs and processed paragraphs (project data, not report prose) |
 | `data/public_transfer_corpus/` | Cached main text from NCSC, ICO and ACAS guidance pages whose site terms or page footers state Open Government Licence v3.0, except where otherwise stated; provenance and hashes in `provenance.csv`, used by §4.11 |
@@ -184,14 +189,14 @@ The final retrieval reported in the dissertation used the **BM25 fallback** beca
 
 The main lesson from the project is that auditability has a cost. Stricter evidence checks and abstention reduce unsupported answers, but they also reduce how often the system is willing to answer.
 
-All values are real; caveats are stated next to each metric.
+The table records historical dissertation results. Each configuration and dataset has its own denominator and limitations; current code validation is shown by CI.
 
 | Metric | Result | Caveat |
 | :--- | :--- | :--- |
 | B3-Generative response-level Ungrounded Rate | **0.0%** | After post-LLM `min_support_rate` enforcement (§4.4); not proof the LLM never hallucinates |
 | B3-Generative claim-level residual Ungrounded Rate | **4%** | Two-thirds reduction from the 12% pre-verification baseline |
 | B3-Generative Abstention Accuracy (full 63-query golden set) | **94.1%** | n = 17 unanswerable queries in the full golden set; bootstrap 95% CI [82.4%, 100%] (§4.12) |
-| B3-Generative Answer Rate (full 63-query golden set) | **25.0%** | 9 of 36 answerable; below the 85% target; the visible price of the strict "cited or silent" rule; bootstrap 95% CI [11.1%, 38.9%] |
+| B3-Generative Answer Rate (full 63-query golden set) | **25.0%** | 9 of the 36 queries counted in the answerable denominator; below the 85% target; the visible price of the strict "cited or silent" rule; bootstrap 95% CI [11.1%, 38.9%] |
 | B3-Extractive Answer Rate (test split, 44 queries) | **88%** | Coverage is broadly recovered relative to B3-Generative |
 | B3-Extractive Abstention Accuracy (test split) | **50.0%** | n = 12 unanswerable test queries; Extractive Mode bypasses the LLM and therefore the post-LLM `min_support_rate` gate that drives B3-Generative's all-split 94.1% |
 | B3-Extractive Citation Precision | **100%** | True by construction (the response is the cited paragraph) |
