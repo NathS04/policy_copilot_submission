@@ -4,7 +4,7 @@
 
 The archived strict generative run reports 0% response-level ungrounded output, 94.1% abstention accuracy and 25% answer coverage on the project's small synthetic benchmark. These are scoped experimental results, not a guarantee of factual accuracy or real-world performance. See the results and limitations below.
 
-[Portfolio — Future](https://nathaniel-sebastian-portfolio.nathannn-s04.chatgpt.site/) · [About Nathaniel Sebastian](https://github.com/NathS04)
+[Portfolio — Future](https://future-nathaniel.pages.dev/) · [About Nathaniel Sebastian](https://github.com/NathS04)
 
 
 `Python` · `RAG` · `BM25` · `Hybrid Retrieval` · `Reranking` · `Evaluation` · `Citation Verification` · `Streamlit` · `Reliability Engineering`
