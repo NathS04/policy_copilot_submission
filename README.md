@@ -16,6 +16,21 @@ The archived strict generative run reports 0% response-level ungrounded output, 
 
 ---
 
+## Run and inspect the evaluation
+
+From the repository root with Python 3.10 or later, install the development dependencies and reproduce the offline extractive benchmark. The archived generative run is available separately.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[dev]"
+python scripts/reproduce_offline.py
+```
+
+- [Synthetic benchmark questions](eval/golden_set/) and [archived strict generative results](results/runs/b3_generative_bm25_fallback_final/summary.json). The benchmark contains 63 synthetic questions across the development and test sets.
+- [Answer with paragraph citations](docs/evidence/verification/audit_export_answerable.md). The audit export shows the answer, cited passages and claim verification.
+- [Abstention example](docs/evidence/verification/audit_export_unanswerable.md). Asked whether employees can use personal devices for work, the archived run returned `INSUFFICIENT_EVIDENCE`. The audit retains retrieved passages and verification details.
+
 ## 20-second project view
 
 | Dimension | Details |
